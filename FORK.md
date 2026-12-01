@@ -12,6 +12,7 @@ made for [Cat Messenger](https://catroom.ir). Read this together with
 | import package | `cattgcalls` |
 | version string | `3.0.1.2` = upstream 3.0.1 + fork revision 2 |
 | client library | [catethon](https://github.com/mrfelfel/catethon) (Telethon fork, required dependency) |
+| PyPI | `cattgcalls` 3.0.1.2 (live, Trusted Publishing) |
 | cat-server doc | `docs/cattgcalls.md` |
 
 ## Why fork

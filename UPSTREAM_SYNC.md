@@ -76,17 +76,47 @@ parser and validator. If upstream changes either, that test is the alarm.
 - No PEP 440 local version identifiers (`3.0.1+cat`): PyPI rejects them on
   upload. PyPI versions are permanent; a bad release is fixed by a new one.
 
-## Publishing (not done by this fork's creation)
+## Publishing
 
-The equivalent of catethon's Trusted Publishing setup would be a tag-triggered
-workflow using PyPI Trusted Publishing for the distribution name `cattgcalls`
-(the name is free as of 2026-12-01). Build with `python -m build` into a
-directory outside the repo (e.g. `/Volumes/SADDISK/dist/cattgcalls/`), verify
-`cattgcalls/cat/` is in the wheel, and dry-run against TestPyPI first.
+`cattgcalls` is live on PyPI: <https://pypi.org/project/cattgcalls/>. The
+current release is 3.0.1.2 (2026-12-01); 3.0.1.1 was the first upload the same
+day and is superseded.
 
-## Never
+Releases go through `.github/workflows/publish.yml`, triggered by a `v*` tag,
+using PyPI Trusted Publishing. The one-time pending publisher is registered
+(project `cattgcalls`, owner `mrfelfel`, repo `cattgcalls`, workflow
+`publish.yml`, environment `pypi`); after the first upload it is a normal
+publisher. No API token exists anywhere.
 
-- Do not relicense. Upstream is LGPL-3.0-or-later; `LICENSE` stays byte for
-  byte, copyright notices stay, `NOTICE` records the modifications.
-- Do not edit upstream modules beyond the rename and the client repoint. The
-  smaller the diff touching upstream files, the smaller the next rebase.
+The workflow, in order, checks that the tag equals `__version__`, that
+`cattgcalls/cat/` is present, refuses tracked sessions/keys, installs the
+package with `catethon pytest` and runs `tests/cat`, builds, runs
+`twine check`, then uploads with OIDC.
+
+Release procedure:
+
+```bash
+# 1. bump cattgcalls/__version__.py (fork revision segment, see below)
+git commit -am "Release <version>"
+git tag -a v<version> -m "cattgcalls <version>"
+git push origin cattgcalls/main v<version>
+```
+
+A local dry run (outside the repo):
+
+```bash
+export PIP_CACHE_DIR=/Volumes/SADDISK/pip-cache TMPDIR=/Volumes/SADDISK/tmp
+python -m build --outdir /Volumes/SADDISK/dist/cattgcalls
+python -m twine check /Volumes/SADDISK/dist/cattgcalls/*
+pip install --force-reinstall /Volumes/SADDISK/dist/cattgcalls/*.whl
+```
+
+Lessons recorded because versions are permanent:
+
+- 3.0.1.1 declared `catethon` as an optional extra, so `pip install
+  cattgcalls` installed without it and `cattgcalls.cat` raised
+  `ModuleNotFoundError`. 3.0.1.2 makes catethon a required dependency. A
+  clean-venv install of the published wheel is part of the checklist for that
+  reason.
+- A tag cannot be reused after a successful upload. If a release is wrong,
+  bump the version; never delete and recreate a tag that PyPI has seen.
