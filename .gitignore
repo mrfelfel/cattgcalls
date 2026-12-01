@@ -9,7 +9,12 @@ dist/
 build/
 node_modules/
 venv/
-tests/
+# Upstream ignores a local tests/ directory; the fork's contract tests are
+# tracked deliberately.
+tests/*
+!tests/cat/
+tests/cat/*
+!tests/cat/*.py
 env/
 lib/
 uv.lock
