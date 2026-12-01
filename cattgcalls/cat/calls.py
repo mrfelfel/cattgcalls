@@ -20,7 +20,6 @@ from catethon.cat.proxy import parse_proxy
 from catethon.cat.server import register_server_key as _register_catethon_key
 
 from ..cattgcalls import PyTgCalls
-from .config import CatCallsSettings
 from .config import from_env
 
 

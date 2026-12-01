@@ -1,5 +1,5 @@
-from .exceptions import TooOldPyrogramVersion
 from .exceptions import TooOldCatethonVersion
+from .exceptions import TooOldPyrogramVersion
 from .version_manager import VersionManager
 
 

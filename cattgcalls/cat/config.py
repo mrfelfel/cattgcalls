@@ -20,7 +20,6 @@ deployment can be reached without editing code.
 
 import os
 from dataclasses import dataclass
-from typing import Optional
 
 from catethon.cat.config import CatClientSettings
 from catethon.cat.config import from_env as _catethon_from_env
@@ -47,7 +46,7 @@ def _int_or_none(value):
     try:
         return int(value)
     except (TypeError, ValueError):
-        raise ValueError('%r is not an integer' % (value,))
+        raise ValueError(f'{value!r} is not an integer')
 
 
 @dataclass(frozen=True)
@@ -56,11 +55,11 @@ class CatCallsSettings:
 
     client: CatClientSettings
     session: str = DEFAULT_SESSION_FILE
-    workers: Optional[int] = None
+    workers: int | None = None
     host: str = DEFAULT_HOST
     port: int = DEFAULT_PORT
     dc_id: int = DEFAULT_DC_ID
-    server_key: Optional[str] = None
+    server_key: str | None = None
 
     @property
     def api_id(self):
@@ -79,7 +78,9 @@ def from_env(environ=None):
     """Read CatCallsSettings from the environment."""
     env = os.environ if environ is None else environ
     base = _catethon_from_env(env)
-    session = _first(env, ('CATCALLS_SESSION', 'SESSION'), DEFAULT_SESSION_FILE)
+    session = _first(
+        env, ('CATCALLS_SESSION', 'SESSION'), DEFAULT_SESSION_FILE
+    )
     return CatCallsSettings(
         client=base,
         session=session,

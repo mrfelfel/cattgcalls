@@ -1,9 +1,6 @@
 import json
 from typing import cast
 
-from ntgcalls import MediaSegmentQuality
-from ntgcalls import Protocol
-from ntgcalls import SubchainRequest
 from catethon import TelegramClient
 from catethon.errors import BadRequestError
 from catethon.errors import ChannelPrivateError
@@ -81,6 +78,9 @@ from catethon.tl.types import UpdatePhoneCall
 from catethon.tl.types import UpdatePhoneCallSignalingData
 from catethon.tl.types import Updates
 from catethon.tl.types.messages import DhConfig
+from ntgcalls import MediaSegmentQuality
+from ntgcalls import Protocol
+from ntgcalls import SubchainRequest
 
 from ..types import CallProtocol
 from ..types import ChatUpdate

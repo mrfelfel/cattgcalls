@@ -1,8 +1,8 @@
 import inspect
 from collections.abc import Callable
 
-from .mtproto import BridgedClient
 from .cattgcalls import PyTgCalls
+from .mtproto import BridgedClient
 from .types import ChatUpdate
 from .types import Device
 from .types import Direction
