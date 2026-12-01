@@ -44,6 +44,7 @@ package.
 | update check | reads `pytgcalls/pytgcalls` on GitHub | reads `mrfelfel/cattgcalls` |
 | Cat Messenger wiring | — | `cattgcalls/cat/` |
 | logging | logger `pytgcalls` | logger `cattgcalls` |
+| release workflow | upstream's `build-and-publish-wheels.yml` (manual, publishes `py-tgcalls`) | `publish.yml` (tag-triggered, Trusted Publishing for `cattgcalls`) |
 
 The rename is mechanical: `from pytgcalls …` → `from cattgcalls …`, two files
 renamed, one URL, twelve logger names. The generated/engine part of the
