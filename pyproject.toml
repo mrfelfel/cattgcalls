@@ -1,10 +1,11 @@
 [project]
 dynamic = ["version"]
-name = "py-tgcalls"
-description = "Async client API for the Telegram Calls."
+name = "cattgcalls"
+description = "Async client API for Cat Messenger calls (a fork of py-tgcalls)."
 readme = "README.md"
-license-files = ["LICENSE"]
+license-files = ["LICENSE", "NOTICE"]
 classifiers = [
+    'License :: OSI Approved :: GNU Lesser General Public License v3 or later (LGPLv3+)',
     'Operating System :: OS Independent',
     'Programming Language :: Python :: 3',
     'Programming Language :: Python :: 3 :: Only',
@@ -20,7 +21,7 @@ authors = [
 keywords = [
     "audio", "python", "library", "video", "telegram", "stream",
     "ffmpeg", "cpp", "webrtc", "voice-chat", "voip", "group-chat",
-    "video-calls", "calls", "video-chat", "pytgcalls", "ntgcalls",
+    "video-calls", "calls", "video-chat", "pytgcalls", "cattgcalls", "ntgcalls",
     "tgcalls", "py-tgcalls", "pyrogram", "telethon"
 ]
 requires-python = ">=3.10"
@@ -32,11 +33,11 @@ dependencies = [
 
 [project.optional-dependencies]
 pyrogram = ["pyrogrammod>=2.1.2"]
-telethon = ["telethon>=1.24.0"]
+catethon = ["catethon>=1.46.1"]
 
 [project.urls]
-Homepage = "https://pytgcalls.github.io/"
-Repository = "https://github.com/pytgcalls/pytgcalls.git"
+Homepage = "https://github.com/mrfelfel/cattgcalls"
+Repository = "https://github.com/mrfelfel/cattgcalls.git"
 Documentation = "https://pytgcalls.github.io/PyTgCalls"
 Changelog = "https://pytgcalls.github.io/PyTgCalls/Changelogs"
 
@@ -62,7 +63,8 @@ requires = ["setuptools >= 69.2.0", "wheel >= 0.43.0"]
 [dependency-groups]
 dev = [
     "pre-commit>=4.6.2",
+    "pytest>=8.0",
 ]
 
 [tool.setuptools.packages.find]
-include = ["pytgcalls*"]
+include = ["cattgcalls*"]

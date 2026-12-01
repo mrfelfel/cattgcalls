@@ -2,15 +2,15 @@ import time
 
 from pyrogram import Client
 
-from pytgcalls import PyTgCalls
-from pytgcalls import idle
-from pytgcalls.types import Device
-from pytgcalls.types import ExternalMedia
-from pytgcalls.types import MediaStream
-from pytgcalls.types.raw import AudioParameters
+from cattgcalls import PyTgCalls
+from cattgcalls import idle
+from cattgcalls.types import Device
+from cattgcalls.types import ExternalMedia
+from cattgcalls.types import MediaStream
+from cattgcalls.types.raw import AudioParameters
 
 app = Client(
-    'py-tgcalls',
+    'cat-messenger-calls',
     api_id=123456789,
     api_hash='abcdef12345',
 )

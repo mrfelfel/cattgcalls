@@ -5,11 +5,11 @@ from pyrogram import Client
 from pyrogram import filters
 from pyrogram.types import Message
 
-from pytgcalls import CustomApi
-from pytgcalls import idle
+from cattgcalls import CustomApi
+from cattgcalls import idle
 
 app = Client(
-    'py-tgcalls',
+    'cat-messenger-calls',
     api_id=123456789,
     api_hash='abcdef12345',
 )

@@ -1,3 +1,39 @@
+# cattgcalls — Cat Messenger calls
+
+`cattgcalls` is [PyTgCalls](https://github.com/pytgcalls/pytgcalls) for
+[Cat Messenger](https://catroom.ir). The library is upstream's, unmodified
+apart from a mechanical import rename, plus a small `cattgcalls/cat/` layer
+that connects it through [catethon](https://github.com/mrfelfel/catethon),
+the Cat Messenger Telethon fork. Licensing is unchanged: LGPL-3.0-or-later;
+see `FORK.md` and `NOTICE`.
+
+```python
+import asyncio
+from cattgcalls import idle
+from cattgcalls.cat import prepare
+
+async def main():
+    bundle = prepare()            # catethon client + PyTgCalls, from the env
+    await bundle.start()          # connects; logs in on first run
+    await bundle.calls.play(-1001234567890, 'https://example.com/stream.mp4')
+    await idle()
+
+asyncio.run(main())
+```
+
+`prepare()` reads the same environment as the other Cat Messenger Python tools
+(`SESSION`, `SOCKS5_PROXY`, `TELEGRAM_PROXY_URL`, `CATETHON_*`, plus
+`CATCALLS_*` overrides) and dials the Cat Messenger MTProto edge; call
+transport (SFU candidates, TURN credentials) comes from the server in
+`updateGroupCallConnection` / `phoneCall.connections`, so nothing media-side is
+configured here. Call joining needs a reachable SFU/TURN; see
+`docs/dev-calls-gap.md` in cat-server for what the dev cluster cannot serve yet.
+
+The rest of this README is upstream's, kept so the API documented there still
+applies.
+
+---
+
 <img src="https://raw.githubusercontent.com/pytgcalls/pytgcalls/master/.github/images/banner.png" alt="pytgcalls logo" />
 <p align="center">
     <b>A simple and elegant client that allows you to make group voice calls quickly and easily.</b>
@@ -28,8 +64,8 @@ This project allows making Telegram call using MtProto and WebRTC, this is possi
 
 #### Example Usage
 ```python
-from pytgcalls import PyTgCalls
-from pytgcalls import idle
+from cattgcalls import PyTgCalls
+from cattgcalls import idle
 
 ...
 chat_id = -1001185324811
@@ -44,7 +80,7 @@ idle()
 
 ## Features
 - Prebuilt wheels for macOS, Linux and Windows.
-- Supporting all type of MTProto libraries: Pyrogram, Telethon and Hydrogram.
+- A Cat Messenger `catethon` client (upstream `Telethon` is not wired in this fork; Pyrogram support is upstream code, unused here).
 - Work with voice chats in channels and chats.
 - Join as channels or chats.
 - Mute/unmute, pause/resume, stop/play, volume control and more...
@@ -59,10 +95,9 @@ Here's how to install the PyTgCalls lib, the commands are given below:
 
 ``` bash
 # With Git
-pip install git+https://github.com/pytgcalls/pytgcalls -U
+pip install git+https://github.com/mrfelfel/cattgcalls -U
 
-# With PyPi (Recommended)
-pip install py-tgcalls -U
+pip install cattgcalls -U
 ```
 
 ## Key Contributors

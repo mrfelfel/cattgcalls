@@ -4,13 +4,13 @@ from pyrogram import Client
 from pyrogram import filters
 from pyrogram.types import Message
 
-from pytgcalls import PyTgCalls
-from pytgcalls import filters as fl
-from pytgcalls.types import CallConfig
-from pytgcalls.types import ChatUpdate
+from cattgcalls import PyTgCalls
+from cattgcalls import filters as fl
+from cattgcalls.types import CallConfig
+from cattgcalls.types import ChatUpdate
 
 app = Client(
-    'py-tgcalls',
+    'cat-messenger-calls',
     api_id=123456789,
     api_hash='abcdef12345',
 )

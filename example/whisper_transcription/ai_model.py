@@ -4,7 +4,7 @@ from io import BytesIO
 import numpy as np
 from faster_whisper import WhisperModel
 
-from pytgcalls.types import AudioQuality
+from cattgcalls.types import AudioQuality
 
 
 class AIModel:

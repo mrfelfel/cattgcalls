@@ -1,14 +1,14 @@
 from pyrogram import Client
 
-from pytgcalls import PyTgCalls
-from pytgcalls import idle
-from pytgcalls.types import AudioQuality
-from pytgcalls.types import Browsers
-from pytgcalls.types import MediaStream
-from pytgcalls.types import VideoQuality
+from cattgcalls import PyTgCalls
+from cattgcalls import idle
+from cattgcalls.types import AudioQuality
+from cattgcalls.types import Browsers
+from cattgcalls.types import MediaStream
+from cattgcalls.types import VideoQuality
 
 app = Client(
-    'py-tgcalls',
+    'cat-messenger-calls',
     api_id=123456789,
     api_hash='abcdef12345',
 )

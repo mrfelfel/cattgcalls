@@ -10,12 +10,12 @@ from pyrogram import Client
 from pyrogram import filters
 from pyrogram.types import Message
 
-from pytgcalls import PyTgCalls
-from pytgcalls.types.raw import AudioStream
-from pytgcalls.types.raw import Stream
+from cattgcalls import PyTgCalls
+from cattgcalls.types.raw import AudioStream
+from cattgcalls.types.raw import Stream
 
 app = Client(
-    'py-tgcalls',
+    'cat-messenger-calls',
     api_id=123456789,
     api_hash='abcdef12345',
 )

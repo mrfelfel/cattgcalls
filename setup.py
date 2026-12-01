@@ -8,7 +8,7 @@ about: dict = {}
 with open(
     os.path.join(
         base_path,
-        'pytgcalls',
+        'cattgcalls',
         '__version__.py',
     ),
     encoding='utf-8',

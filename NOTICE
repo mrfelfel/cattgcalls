@@ -1,0 +1,30 @@
+cattgcalls
+==========
+
+This distribution is a modified version of PyTgCalls
+<https://github.com/pytgcalls/pytgcalls>.
+
+PyTgCalls is Copyright (C) 2021-2026 Laky-64 <https://github.com/Laky-64> and
+contributors, and is licensed under the GNU Lesser General Public License,
+version 3 or later. The complete licence text is the file LICENSE in this
+repository; it is unchanged.
+
+This fork (cattgcalls, <https://github.com/mrfelfel/cattgcalls>) was created on
+2026-12-01 from PyTgCalls commit d3a9e2daf009870124b5c39ed3469633e9b24f02
+(version 3.0.1). Modifications made by the fork:
+
+- the import root was renamed from "pytgcalls" to "cattgcalls" and the
+  distribution name from "py-tgcalls" to "cattgcalls";
+- the Telethon-dialect MTProto adapter now targets catethon
+  <https://github.com/mrfelfel/catethon>, the Cat Messenger Telethon fork;
+- the new package "cattgcalls/cat/" was added to wire the library to a Cat
+  Messenger deployment;
+- the startup banner identifies the fork; the original copyright notice is
+  retained in full.
+
+The fork as a whole, including the added "cattgcalls/cat/" package, is
+distributed under the GNU Lesser General Public License, version 3 or later.
+
+The media engine is NTgCalls <https://github.com/pytgcalls/ntgcalls>, a
+separate work under the same licence, used as a normal dependency. It is not
+included in this repository.

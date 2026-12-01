@@ -2,15 +2,15 @@ from pyrogram import Client
 from pyrogram import filters
 from pyrogram.types import Message
 
-from pytgcalls import PyTgCalls
-from pytgcalls import filters as fl
-from pytgcalls.types import Device
-from pytgcalls.types import RecordStream
-from pytgcalls.types import StreamFrames
-from pytgcalls.types.raw import AudioParameters
+from cattgcalls import PyTgCalls
+from cattgcalls import filters as fl
+from cattgcalls.types import Device
+from cattgcalls.types import RecordStream
+from cattgcalls.types import StreamFrames
+from cattgcalls.types.raw import AudioParameters
 
 app = Client(
-    'py-tgcalls',
+    'cat-messenger-calls',
     api_id=123456789,
     api_hash='abcdef12345',
 )

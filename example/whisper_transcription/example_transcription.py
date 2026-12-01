@@ -2,20 +2,20 @@ from ai_model import AIModel
 from pyrogram import Client
 from pyrogram import idle
 
-from pytgcalls import PyTgCalls
-from pytgcalls import filters
-from pytgcalls.types import AudioQuality
-from pytgcalls.types import Device
-from pytgcalls.types import Direction
-from pytgcalls.types import RecordStream
-from pytgcalls.types import StreamFrames
+from cattgcalls import PyTgCalls
+from cattgcalls import filters
+from cattgcalls.types import AudioQuality
+from cattgcalls.types import Device
+from cattgcalls.types import Direction
+from cattgcalls.types import RecordStream
+from cattgcalls.types import StreamFrames
 
 AUDIO_QUALITY = AudioQuality.HIGH
 
 model = AIModel(AUDIO_QUALITY)
 
 app = Client(
-    'py-tgcalls',
+    'cat-messenger-calls',
     api_id=12345,
     api_hash='0123456789abcdef0123456789abcdef',
 )

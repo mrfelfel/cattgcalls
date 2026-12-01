@@ -1,11 +1,11 @@
 from pyrogram import Client
 
-from pytgcalls import MediaDevices
-from pytgcalls import PyTgCalls
-from pytgcalls import idle
+from cattgcalls import MediaDevices
+from cattgcalls import PyTgCalls
+from cattgcalls import idle
 
 app = Client(
-    'py-tgcalls',
+    'cat-messenger-calls',
     api_id=123456789,
     api_hash='abcdef12345',
 )

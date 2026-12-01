@@ -2,16 +2,16 @@ from pyrogram import Client
 from pyrogram import filters
 from pyrogram.types import Message
 
-from pytgcalls import PyTgCalls
-from pytgcalls import filters as fl
-from pytgcalls.types import ChatUpdate
-from pytgcalls.types import GroupCallParticipant
-from pytgcalls.types import StreamEnded
-from pytgcalls.types import Update
-from pytgcalls.types import UpdatedGroupCallParticipant
+from cattgcalls import PyTgCalls
+from cattgcalls import filters as fl
+from cattgcalls.types import ChatUpdate
+from cattgcalls.types import GroupCallParticipant
+from cattgcalls.types import StreamEnded
+from cattgcalls.types import Update
+from cattgcalls.types import UpdatedGroupCallParticipant
 
 app = Client(
-    'py-tgcalls',
+    'cat-messenger-calls',
     api_id=123456789,
     api_hash='abcdef12345',
 )

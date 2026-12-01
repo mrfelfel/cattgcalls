@@ -1,19 +1,19 @@
 import numpy as np
 from pyrogram import Client
 
-from pytgcalls import PyTgCalls
-from pytgcalls import filters
-from pytgcalls import idle
-from pytgcalls.types import Device
-from pytgcalls.types import Direction
-from pytgcalls.types import ExternalMedia
-from pytgcalls.types import MediaStream
-from pytgcalls.types import RecordStream
-from pytgcalls.types import StreamFrames
-from pytgcalls.types.raw import AudioParameters
+from cattgcalls import PyTgCalls
+from cattgcalls import filters
+from cattgcalls import idle
+from cattgcalls.types import Device
+from cattgcalls.types import Direction
+from cattgcalls.types import ExternalMedia
+from cattgcalls.types import MediaStream
+from cattgcalls.types import RecordStream
+from cattgcalls.types import StreamFrames
+from cattgcalls.types.raw import AudioParameters
 
 app = Client(
-    'py-tgcalls',
+    'cat-messenger-calls',
     api_id=12345,
     api_hash='0123456789abcdef0123456789abcdef',
 )
