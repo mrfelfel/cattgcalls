@@ -29,11 +29,14 @@ dependencies = [
     "aiohttp>=3.9.3",
     "ntgcalls>=3.0.2,<4.0.0",
     "deprecation",
+    # The only Telethon-dialect client this fork accepts. It is required, not
+    # an extra: without it the package installs and cattgcalls.cat cannot
+    # import, which is the one thing this fork exists to provide.
+    "catethon>=1.46.1",
 ]
 
 [project.optional-dependencies]
 pyrogram = ["pyrogrammod>=2.1.2"]
-catethon = ["catethon>=1.46.1"]
 
 [project.urls]
 Homepage = "https://github.com/mrfelfel/cattgcalls"

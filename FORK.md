@@ -10,8 +10,8 @@ made for [Cat Messenger](https://catroom.ir). Read this together with
 | upstream licence | LGPL-3.0-or-later (`LICENSE`, unchanged) |
 | fork | <https://github.com/mrfelfel/cattgcalls>, branch `cattgcalls/main` |
 | import package | `cattgcalls` |
-| version string | `3.0.1.1` = upstream 3.0.1 + fork revision 1 |
-| client library | [catethon](https://github.com/mrfelfel/catethon) (Telethon fork) |
+| version string | `3.0.1.2` = upstream 3.0.1 + fork revision 2 |
+| client library | [catethon](https://github.com/mrfelfel/catethon) (Telethon fork, required dependency) |
 | cat-server doc | `docs/cattgcalls.md` |
 
 ## Why fork
